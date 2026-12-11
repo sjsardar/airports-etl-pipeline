@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.env
+output/*
+!output/.gitkeep
+data/full/
+.Rhistory
+.DS_Store
+data_proj_1_claude_chat.txt
+Data Project 1 - build containerized ETL pipeline.pdf

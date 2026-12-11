@@ -1,0 +1,5 @@
+country_code,country_name,total_airports,large_airports,medium_airports,small_airports,heliports,seaplane_bases,balloonports,scheduled_service,avg_elevation_ft
+CA,Canada,2,1,0,0,0,1,0,1,600.0
+GB,United Kingdom,1,0,1,0,0,0,0,1,80.0
+NA,Namibia,2,1,0,1,0,0,0,1,4820.0
+US,United States,4,1,1,1,1,0,0,2,703.7
