@@ -6,4 +6,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src/ src/
 COPY tests/ tests/
 COPY data/ data/
+COPY expected/ expected/
 CMD ["python", "-m", "etl.pipeline"]
