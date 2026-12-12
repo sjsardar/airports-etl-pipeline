@@ -39,8 +39,20 @@ docker run --rm airports-etl python -m pytest -v
 ```
 Exits non-zero if any test fails.
 
+## Optional: also load into MongoDB
+Copy `.env.example` to `.env` (git-ignored), fill in your MongoDB Atlas URI, then:
+```bash
+docker run --rm --env-file .env -v "$(pwd)/output:/app/output" airports-etl
+```
+Documents are upserted by `country_code`, so reruns don't create duplicates. Without `MONGODB_URI`, only the CSV is written.
+
+## Run the published image (no build)
+```bash
+docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/sjsardar/airports-etl-pipeline:v1.0.0
+```
+
 ## Configuration
-No environment variables are required (so no `.env.example`). Paths are CLI arguments (`--airports`, `--countries`, `--output`).
+Paths are CLI arguments (`--airports`, `--countries`, `--output`). Optional environment variables (see `.env.example`): `MONGODB_URI`, `MONGODB_DB`, `MONGODB_COLLECTION`.
 
 ## Credits
 Data: OurAirports, https://ourairports.com/data/. Code: MIT licensed (see `LICENSE`).

@@ -78,3 +78,25 @@ def test_summarize_namibia_is_not_dropped():
     """Namibia (code NA) appears in the final summary."""
     summary, _ = transform(extract_airports(AIRPORTS), extract_countries(COUNTRIES))
     assert "NA" in set(summary["country_code"])
+
+
+class FakeCollection:
+    """Stands in for a MongoDB collection so tests need no database."""
+
+    def __init__(self):
+        self.operations = []
+
+    def bulk_write(self, operations):
+        self.operations.extend(operations)
+
+
+def test_load_to_collection_upserts_one_document_per_country():
+    """4 sample countries -> 4 upsert operations keyed by country_code."""
+    from etl.load import load_to_collection
+
+    summary, _ = transform(extract_airports(AIRPORTS), extract_countries(COUNTRIES))
+    collection = FakeCollection()
+    assert load_to_collection(summary, collection) == 4
+    keys = sorted(op._filter["country_code"] for op in collection.operations)
+    assert keys == ["CA", "GB", "NA", "US"]
+    assert all(op._upsert for op in collection.operations)
